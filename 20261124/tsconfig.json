@@ -1,12 +1,10 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
-    "module": "commonjs",
-    "outDir": "./dist",
-    "esModuleInterop": true,
+    "target": "es2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "esModuleInterop": true,  /* ← これが非常に重要です！ */
     "strict": true,
     "skipLibCheck": true
-  },
-  "include": ["index.ts", "db.ts"]
+  }
 }
-
