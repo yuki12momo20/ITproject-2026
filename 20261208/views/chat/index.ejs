@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= pageTitle %></title>
+</head>
+<body data-room-id="<%= defaultRoomId %>">
+  <h1><%= heading %></h1>
+  <p id="statusText">接続準備中...</p>
+  <p id="errorText" role="alert"></p>
+
+  <form id="chatForm">
+    <div>
+      <label for="usernameInput">ユーザー名</label>
+      <input id="usernameInput" name="username" type="text" maxlength="30" required />
+    </div>
+    <div>
+      <label for="commentInput">コメント</label>
+      <input id="commentInput" name="comment" type="text" maxlength="500" required />
+    </div>
+    <button type="submit">送信</button>
+  </form>
+
+  <ul id="messages"></ul>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/chat/chat.js"></script>
+</body>
+</html>
