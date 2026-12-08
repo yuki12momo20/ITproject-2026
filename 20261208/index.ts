@@ -25,7 +25,7 @@ app.use('/chat', chatRouter);
 app.use('/api/chat', createChatApiRouter(pool));
 
 app.get('/', (req: Request, res: Response): void => {
-  res.send('Hello World!');
+  res.send('Hello World! 1208');
 });
 
 app.use((req: Request, res: Response): void => {
