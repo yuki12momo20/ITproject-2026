@@ -21,11 +21,11 @@
   },
   "homepage": "https://github.com/yuki12momo20/ITproject-2026#readme",
   "dependencies": {
+    "@google/genai": "^3.6.1",
     "dotenv": "^18.0.7",
     "ejs": "^7.0.1",
     "express": "^5.2.1",
-    "pg": "^8.23.1",
-    "postgres": "^4.1.1"
+    "pg": "^8.23.1"
   },
   "devDependencies": {
     "@types/express": "^5.0.6",
@@ -33,5 +33,8 @@
     "@types/pg": "^8.23.1",
     "tsx": "^4.23.15",
     "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }
