@@ -19,3 +19,4 @@ CREATE TABLE IF NOT EXISTS chat_room_seats (
 
 CREATE INDEX IF NOT EXISTS idx_chat_room_seats_room_expires
   ON chat_room_seats (room_id, expires_at);
+  
