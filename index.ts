@@ -43,7 +43,7 @@ const io = new Server(server, {
   transports: ['websocket'],
 });
 
-registerChatSocketHandlers(io, pool);
+//registerChatSocketHandlers(io, pool);
 
 if (process.env.VERCEL !== '1') {
   server.listen(port, () => {
