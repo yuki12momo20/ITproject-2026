@@ -52,4 +52,6 @@ if (process.env.VERCEL !== '1') {
 }
 
 //export { app, server, io, pool };
-export { app, server};
+//export { app, server};
+
+export default app;
