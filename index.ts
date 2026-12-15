@@ -39,9 +39,9 @@ app.use((err: unknown, req: Request, res: Response, _next: NextFunction): void =
 });
 
 const server = http.createServer(app);
-const io = new Server(server, {
-  transports: ['websocket'],
-});
+// const io = new Server(server, {
+//   transports: ['websocket'],
+// });
 
 //registerChatSocketHandlers(io, pool);
 
@@ -51,4 +51,5 @@ if (process.env.VERCEL !== '1') {
   });
 }
 
-export { app, server, io, pool };
+//export { app, server, io, pool };
+export { app, server};
