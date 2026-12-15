@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI質問アプリ V2</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Hiragino Sans", sans-serif;
+      background: #f5f7fa;
+      color: #1f2937;
+    }
+    header {
+      background: #1e293b;
+      color: #fff;
+      padding: 12px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.1rem;
+    }
+    header a {
+      color: #93c5fd;
+      text-decoration: none;
+      font-size: 0.9rem;
+    }
+    .layout {
+      display: flex;
+      height: calc(100vh - 48px);
+    }
+    /* 左サイドバー：会話一覧・新規作成 */
+    .sidebar {
+      width: 280px;
+      background: #ffffff;
+      border-right: 1px solid #e5e7eb;
+      display: flex;
+      flex-direction: column;
+      padding: 16px;
+    }
+    .new-conv-form {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 16px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .new-conv-form input {
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    .new-conv-form button {
+      padding: 8px 12px;
+      background: #2563eb;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .new-conv-form button:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+    .conv-list-title {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin: 0 0 8px 0;
+    }
+    .conv-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .conv-item-btn {
+      width: 100%;
+      text-align: left;
+      padding: 10px 12px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      color: #1e293b;
+      word-break: break-all;
+    }
+    .conv-item-btn:hover {
+      background: #eff6ff;
+    }
+    .conv-item-btn.active {
+      background: #dbeafe;
+      border-color: #3b82f6;
+      font-weight: 700;
+    }
+    /* 右メインエリア：履歴・質問フォーム */
+    .main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      padding: 16px 24px;
+      overflow: hidden;
+    }
+    .current-title {
+      margin: 0 0 12px 0;
+      font-size: 1.05rem;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #e5e7eb;
+    }
+    .status-bar {
+      min-height: 24px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+      color: #dc2626;
+    }
+    .status-bar.info {
+      color: #2563eb;
+    }
+    .history {
+      flex: 1;
+      overflow-y: auto;
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .empty-msg {
+      color: #64748b;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .turn {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .bubble {
+      padding: 10px 14px;
+      border-radius: 8px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      line-height: 1.5;
+      font-size: 0.95rem;
+    }
+    .bubble.user {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      align-self: flex-end;
+      max-width: 80%;
+    }
+    .bubble.model {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      align-self: flex-start;
+      max-width: 85%;
+    }
+    .bubble-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+    .ask-form {
+      margin-top: 12px;
+      display: flex;
+      gap: 10px;
+    }
+    .ask-form textarea {
+      flex: 1;
+      height: 68px;
+      padding: 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      resize: vertical;
+      font-family: inherit;
+    }
+    .ask-form button {
+      width: 110px;
+      background: #16a34a;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+    .ask-form button:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>AI質問アプリ V2（会話スレッド対応）</h1>
+    <a href="/ai">V1画面へ戻る</a>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <form id="create-conv-form" class="new-conv-form">
+        <input
+          type="text"
+          id="conv-title-input"
+          maxlength="100"
+          placeholder="新しい会話名（1〜100文字）"
+          required
+        />
+        <button type="submit" id="create-conv-btn">＋ 新規会話を作成</button>
+      </form>
+      <p class="conv-list-title">会話一覧</p>
+      <ul id="conv-list" class="conv-list"></ul>
+    </aside>
+
+    <main class="main">
+      <h2 id="current-conv-title" class="current-title">会話を選択してください</h2>
+      <div id="status-message" class="status-bar" role="status"></div>
+      <div id="history-container" class="history">
+        <p class="empty-msg">左の一覧から会話を選ぶか、新しい会話を作成してください。</p>
+      </div>
+      <form id="ask-form" class="ask-form">
+        <textarea
+          id="prompt-input"
+          maxlength="1000"
+          placeholder="質問を入力してください（1〜1,000文字）"
+          disabled
+        ></textarea>
+        <button type="submit" id="ask-submit-btn" disabled>送信</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/ai/v2/ai.js"></script>
+</body>
+</html>
