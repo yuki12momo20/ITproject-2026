@@ -3,7 +3,7 @@ import http from 'node:http';
 import express, { Request, Response, NextFunction } from 'express';
 import path from 'path';
 import { Server } from 'socket.io';
-import { pool } from './db';
+//import { pool } from './db';
 // import aiRouter from './src/apps/ai/aiRouter';
 // import { aiV2ApiRouter, aiV2PageRouter } from './src/apps/ai/v2/aiV2Router';
 // import chatRouter, { createChatApiRouter } from './src/apps/chat/chatRouter';
